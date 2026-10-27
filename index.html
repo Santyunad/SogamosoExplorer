@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sogamoso Explorer - Guía Turística & Cultural</title>
+    <title>Sogamoso Explorer - Guía Turística, Cultural & Arqueológica</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,104 +13,119 @@
     <!-- FontAwesome para Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .glass-card {
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
             border: 1px solid rgba(226, 232, 240, 0.8);
         }
-        #interactive-map { height: 520px; width: 100%; border-radius: 1rem; z-index: 1; }
+        #interactive-map { height: 560px; width: 100%; border-radius: 1.25rem; z-index: 1; }
         .page-view { display: none; }
-        .page-view.active { display: block; animation: fadeIn 0.35s ease-in-out; }
+        .page-view.active { display: block; animation: fadeIn 0.4s ease-in-out; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .leaflet-popup-content-wrapper {
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 4px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
     <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur text-white shadow-xl">
+    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white shadow-2xl border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
-                    <div class="bg-emerald-500 p-2.5 rounded-xl text-slate-900 font-black text-xl">
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="navigateTo('home')">
+                    <div class="bg-gradient-to-tr from-emerald-500 to-teal-400 p-2.5 rounded-xl text-slate-900 font-black text-xl shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition duration-300">
                         <i class="fa-solid fa-compass"></i>
                     </div>
                     <div>
-                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">Sogamoso</span>
-                        <span class="text-xs block text-slate-400 tracking-widest font-semibold uppercase">Explorer</span>
+                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-teal-200 to-white bg-clip-text text-transparent">Sogamoso</span>
+                        <span class="text-[10px] block text-slate-400 tracking-widest font-bold uppercase -mt-1">Explorer</span>
                     </div>
                 </div>
 
                 <!-- Navigation Links (Desktop) -->
-                <nav class="hidden lg:flex space-x-1 items-center font-medium text-sm">
+                <nav class="hidden lg:flex space-x-1 items-center font-medium text-xs">
                     <button onclick="navigateTo('home')" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition" data-i18n="nav_home">Inicio</button>
                     
                     <!-- Dropdown Rutas -->
                     <div class="relative group">
-                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1">
-                            <span data-i18n="nav_rutas">Rutas Turísticas</span> <i class="fa-solid fa-chevron-down text-xs"></i>
+                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
+                            <span data-i18n="nav_rutas">Rutas Turísticas</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
                         </button>
-                        <div class="absolute left-0 mt-1 w-56 bg-slate-800 rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
-                            <a href="#" onclick="navigateTo('rutas-ecologicas')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_rutas_eco">1.1 Rutas Ecológicas</a>
-                            <a href="#" onclick="navigateTo('rutas-urbanas')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_rutas_urb">1.2 Rutas Urbanas</a>
+                        <div class="absolute left-0 mt-1 w-56 bg-slate-800/95 backdrop-blur-lg rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
+                            <a href="javascript:void(0)" onclick="navigateTo('rutas-ecologicas')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_rutas_eco">1.1 Rutas Ecológicas</a>
+                            <a href="javascript:void(0)" onclick="navigateTo('rutas-urbanas')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_rutas_urb">1.2 Rutas Urbanas</a>
                         </div>
                     </div>
 
                     <!-- Dropdown Cultura -->
                     <div class="relative group">
-                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1">
-                            <span data-i18n="nav_cultura">Cultura & Historia</span> <i class="fa-solid fa-chevron-down text-xs"></i>
+                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
+                            <span data-i18n="nav_cultura">Cultura & Historia</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
                         </button>
-                        <div class="absolute left-0 mt-1 w-56 bg-slate-800 rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
-                            <a href="#" onclick="navigateTo('patrimonio')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_patrimonio">2.1 Patrimonio Arqueológico</a>
-                            <a href="#" onclick="navigateTo('tradiciones')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_tradiciones">2.2 Tradiciones Artesanales</a>
+                        <div class="absolute left-0 mt-1 w-56 bg-slate-800/95 backdrop-blur-lg rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
+                            <a href="javascript:void(0)" onclick="navigateTo('patrimonio')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_patrimonio">2.1 Patrimonio Arqueológico</a>
+                            <a href="javascript:void(0)" onclick="navigateTo('tradiciones')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_tradiciones">2.2 Tradiciones Artesanales</a>
                         </div>
                     </div>
 
                     <!-- Dropdown Gastronomía -->
                     <div class="relative group">
-                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1">
-                            <span data-i18n="nav_gastronomia">Gastronomía</span> <i class="fa-solid fa-chevron-down text-xs"></i>
+                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
+                            <span data-i18n="nav_gastronomia">Gastronomía</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
                         </button>
-                        <div class="absolute left-0 mt-1 w-56 bg-slate-800 rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
-                            <a href="#" onclick="navigateTo('platos-tipicos')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_platos">3.1 Platos Típicos</a>
-                            <a href="#" onclick="navigateTo('cafes-postres')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_cafes">3.2 Cafés y Repostería</a>
+                        <div class="absolute left-0 mt-1 w-56 bg-slate-800/95 backdrop-blur-lg rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
+                            <a href="javascript:void(0)" onclick="navigateTo('platos-tipicos')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_platos">3.1 Platos Típicos</a>
+                            <a href="javascript:void(0)" onclick="navigateTo('cafes-postres')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_cafes">3.2 Cafés y Repostería</a>
                         </div>
                     </div>
 
                     <!-- Dropdown Eventos -->
                     <div class="relative group">
-                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1">
-                            <span data-i18n="nav_eventos">Eventos & Festivales</span> <i class="fa-solid fa-chevron-down text-xs"></i>
+                        <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
+                            <span data-i18n="nav_eventos">Eventos & Festivales</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
                         </button>
-                        <div class="absolute left-0 mt-1 w-56 bg-slate-800 rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
-                            <a href="#" onclick="navigateTo('festividades')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_festivales">4.1 Festividades Anuales</a>
-                            <a href="#" onclick="navigateTo('deportes-aventura')" class="block px-4 py-2 hover:bg-emerald-600/30 text-xs" data-i18n="nav_deportes">4.2 Eventos Deportivos</a>
+                        <div class="absolute left-0 mt-1 w-56 bg-slate-800/95 backdrop-blur-lg rounded-xl shadow-2xl py-2 hidden group-hover:block border border-slate-700">
+                            <a href="javascript:void(0)" onclick="navigateTo('festividades')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_festivales">4.1 Festividades Anuales</a>
+                            <a href="javascript:void(0)" onclick="navigateTo('deportes-aventura')" class="block px-4 py-2.5 hover:bg-emerald-600/30 hover:text-emerald-300 text-xs transition" data-i18n="nav_deportes">4.2 Eventos Deportivos</a>
                         </div>
                     </div>
 
-                    <button onclick="navigateTo('mapa-interactivo')" class="px-3 py-2 rounded-lg bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white transition font-semibold" data-i18n="nav_mapa">
-                        <i class="fa-solid fa-map"></i> Mapa Interactivo
+                    <button onclick="navigateTo('mapa-interactivo')" class="px-3.5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-900 transition font-bold border border-emerald-500/40 flex items-center gap-2">
+                        <i class="fa-solid fa-map-marked-alt"></i> <span data-i18n="nav_mapa">Mapa Interactivo</span>
                     </button>
-                    <button onclick="navigateTo('creditos')" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition text-slate-400" data-i18n="nav_creditos">Créditos</button>
+                    <button onclick="navigateTo('creditos')" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white" data-i18n="nav_creditos">Créditos</button>
                 </nav>
 
                 <!-- Language Toggle & Mobile Menu Button -->
                 <div class="flex items-center space-x-3">
-                    <button id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800 text-slate-200 text-xs font-bold hover:bg-emerald-500 hover:text-slate-900 transition">
+                    <button id="lang-btn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full border border-emerald-500/50 bg-slate-800 text-emerald-300 text-xs font-black hover:bg-emerald-500 hover:text-slate-900 transition shadow-md">
                         ES / EN
                     </button>
-                    <button class="lg:hidden text-slate-300 text-2xl focus:outline-none" onclick="toggleMobileMenu()">
+                    <button class="lg:hidden text-slate-300 text-2xl focus:outline-none p-2 rounded-lg hover:bg-slate-800" onclick="toggleMobileMenu()">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -118,8 +133,8 @@
         </div>
 
         <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-slate-800 px-4 pt-2 pb-6 space-y-2 text-sm border-t border-slate-700">
-            <button onclick="navigateTo('home')" class="block w-full text-left py-2 border-b border-slate-700" data-i18n="nav_home">Inicio</button>
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 px-4 pt-2 pb-6 space-y-2 text-sm border-t border-slate-800 shadow-inner">
+            <button onclick="navigateTo('home')" class="block w-full text-left py-2 border-b border-slate-800 text-slate-200" data-i18n="nav_home">Inicio</button>
             <button onclick="navigateTo('rutas-ecologicas')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_rutas_eco">1.1 Rutas Ecológicas</button>
             <button onclick="navigateTo('rutas-urbanas')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_rutas_urb">1.2 Rutas Urbanas</button>
             <button onclick="navigateTo('patrimonio')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_patrimonio">2.1 Patrimonio Arqueológico</button>
@@ -128,7 +143,7 @@
             <button onclick="navigateTo('cafes-postres')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_cafes">3.2 Cafés y Repostería</button>
             <button onclick="navigateTo('festividades')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_festivales">4.1 Festividades Anuales</button>
             <button onclick="navigateTo('deportes-aventura')" class="block w-full text-left py-2 pl-4 text-emerald-400" data-i18n="nav_deportes">4.2 Eventos Deportivos</button>
-            <button onclick="navigateTo('mapa-interactivo')" class="block w-full text-left py-2 font-bold text-teal-300" data-i18n="nav_mapa">Mapa Interactivo</button>
+            <button onclick="navigateTo('mapa-interactivo')" class="block w-full text-left py-2.5 font-bold text-teal-300 bg-slate-800 rounded-lg px-3 mt-2" data-i18n="nav_mapa">Mapa Interactivo</button>
             <button onclick="navigateTo('creditos')" class="block w-full text-left py-2 text-slate-400" data-i18n="nav_creditos">Créditos (APA)</button>
         </div>
     </header>
@@ -138,53 +153,53 @@
 
         <!-- 1. HOME PAGE -->
         <section id="page-home" class="page-view active">
-            <div class="relative rounded-3xl overflow-hidden bg-slate-900 text-white shadow-2xl mb-12">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Sogamoso Panorama" class="absolute inset-0 w-full h-full object-cover opacity-40">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-900 text-white shadow-2xl mb-12 border border-slate-800">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" alt="Sogamoso Panorama" class="absolute inset-0 w-full h-full object-cover opacity-35" loading="lazy">
                 <div class="relative z-10 max-w-3xl p-8 sm:p-16">
-                    <span class="bg-emerald-500/20 text-emerald-300 text-xs font-extrabold uppercase px-3 py-1 rounded-full border border-emerald-500/30" data-i18n="hero_badge">Boyacá, Colombia</span>
-                    <h1 class="text-4xl sm:text-6xl font-black mt-4 mb-6 leading-tight" data-i18n="hero_title">Descubre la Ciudad del Sol y del Acero</h1>
-                    <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed" data-i18n="hero_subtitle">Explora rutas naturales de los Andes, sumérgete en el legado ancestral Muisca y disfruta de la mejor gastronomía boyacense en Sogamoso.</p>
+                    <span class="bg-emerald-500/20 text-emerald-300 text-xs font-extrabold uppercase px-3 py-1 rounded-full border border-emerald-500/30 backdrop-blur-md" data-i18n="hero_badge">Boyacá, Colombia</span>
+                    <h1 class="text-4xl sm:text-6xl font-black mt-4 mb-6 leading-tight tracking-tight" data-i18n="hero_title">Descubre la Ciudad del Sol y del Acero</h1>
+                    <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed font-normal" data-i18n="hero_subtitle">Explora rutas naturales de los Andes, sumérgete en el legado ancestral Muisca y disfruta de la mejor gastronomía boyacense en Sogamoso.</p>
                     <div class="flex flex-wrap gap-4">
-                        <button onclick="navigateTo('mapa-interactivo')" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition shadow-lg flex items-center gap-2">
+                        <button onclick="navigateTo('mapa-interactivo')" class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black px-7 py-4 rounded-xl transition shadow-xl shadow-emerald-500/20 flex items-center gap-2 text-sm">
                             <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="btn_explore_map">Explorar Mapa de Rutas</span>
                         </button>
-                        <button onclick="navigateTo('rutas-ecologicas')" class="bg-slate-800/80 hover:bg-slate-700 text-white font-bold px-6 py-3.5 rounded-xl border border-slate-600 transition" data-i18n="btn_see_routes">Ver Rutas</button>
+                        <button onclick="navigateTo('rutas-ecologicas')" class="bg-slate-800/90 hover:bg-slate-700 text-white font-bold px-7 py-4 rounded-xl border border-slate-600 transition backdrop-blur-md text-sm" data-i18n="btn_see_routes">Ver Rutas</button>
                     </div>
                 </div>
             </div>
 
             <!-- Categories Overview Grid -->
-            <h2 class="text-2xl font-black mb-6 text-slate-900 flex items-center gap-2">
+            <h2 class="text-2xl font-black mb-6 text-slate-900 flex items-center gap-3">
                 <i class="fa-solid fa-layer-group text-emerald-600"></i> <span data-i18n="section_explorer_title">Explora por Categorías</span>
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                <div onclick="navigateTo('rutas-ecologicas')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border hover:border-emerald-500 group">
+                <div onclick="navigateTo('rutas-ecologicas')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border border-slate-200 hover:border-emerald-500 group">
                     <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
                         <i class="fa-solid fa-route"></i>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="cat_1_title">Rutas Turísticas</h3>
-                    <p class="text-xs text-slate-500" data-i18n="cat_1_desc">Senderos naturales y recorridos urbanos históricos.</p>
+                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="cat_1_desc">Senderos naturales y recorridos urbanos históricos.</p>
                 </div>
-                <div onclick="navigateTo('patrimonio')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border hover:border-emerald-500 group">
+                <div onclick="navigateTo('patrimonio')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border border-slate-200 hover:border-emerald-500 group">
                     <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
                         <i class="fa-solid fa-landmark"></i>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="cat_2_title">Cultura & Historia</h3>
-                    <p class="text-xs text-slate-500" data-i18n="cat_2_desc">Museo Arqueológico Suamox, Templo del Sol y saberes ancestrales.</p>
+                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="cat_2_desc">Museo Arqueológico Suamox, Templo del Sol y saberes ancestrales.</p>
                 </div>
-                <div onclick="navigateTo('platos-tipicos')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border hover:border-emerald-500 group">
+                <div onclick="navigateTo('platos-tipicos')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border border-slate-200 hover:border-emerald-500 group">
                     <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
                         <i class="fa-solid fa-utensils"></i>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="cat_3_title">Gastronomía</h3>
-                    <p class="text-xs text-slate-500" data-i18n="cat_3_desc">Cocido Boyacense, Arepas de la Villa del Sol y cafés de origen.</p>
+                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="cat_3_desc">Cocido Boyacense, Arepas de la Villa del Sol y cafés de origen.</p>
                 </div>
-                <div onclick="navigateTo('festividades')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border hover:border-emerald-500 group">
+                <div onclick="navigateTo('festividades')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-xl transition cursor-pointer border border-slate-200 hover:border-emerald-500 group">
                     <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
                         <i class="fa-solid fa-calendar-star"></i>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="cat_4_title">Eventos & Festivales</h3>
-                    <p class="text-xs text-slate-500" data-i18n="cat_4_desc">Fiestas del Sol y del Acero, encuentros de ciclismo y tradición.</p>
+                    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="cat_4_desc">Fiestas del Sol y del Acero, encuentros de ciclomontañismo y tradición.</p>
                 </div>
             </div>
         </section>
@@ -192,9 +207,9 @@
         <!-- 2. SUBSECTION: RUTAS ECOLÓGICAS (1.1) -->
         <section id="page-rutas-ecologicas" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Sección 1: Rutas Turísticas</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_1_1_title">1.1 Rutas Ecológicas y de Naturaleza</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_1_1_desc">Senderos naturales y ecosistemas andinos que rodean el municipio de Sogamoso.</p>
+                <span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-md border border-emerald-100">Sección 1: Rutas Turísticas</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_1_1_title">1.1 Rutas Ecológicas y de Naturaleza</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_1_1_desc">Senderos naturales y ecosistemas andinos que rodean el municipio de Sogamoso.</p>
             </div>
             <div id="grid-rutas-ecologicas" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -202,9 +217,9 @@
         <!-- 3. SUBSECTION: RUTAS URBANAS (1.2) -->
         <section id="page-rutas-urbanas" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Sección 1: Rutas Turísticas</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_1_2_title">1.2 Rutas Urbanas y Arquitectónicas</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_1_2_desc">Recorridos a pie por plazas, plazas de mercado y patrimonio del casco urbano.</p>
+                <span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-md border border-emerald-100">Sección 1: Rutas Turísticas</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_1_2_title">1.2 Rutas Urbanas y Arquitectónicas</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_1_2_desc">Recorridos a pie por plazas, plazas de mercado y patrimonio del casco urbano.</p>
             </div>
             <div id="grid-rutas-urbanas" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -212,9 +227,9 @@
         <!-- 4. SUBSECTION: PATRIMONIO ARQUEOLÓGICO (2.1) -->
         <section id="page-patrimonio" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Sección 2: Cultura e Historia</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_2_1_title">2.1 Patrimonio Arqueológico e Histórico</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_2_1_desc">Sitiología sagrada y legado cultural de la civilización Muisca en Suamox.</p>
+                <span class="text-xs font-black text-amber-600 uppercase tracking-widest bg-amber-50 px-3 py-1 rounded-md border border-amber-100">Sección 2: Cultura e Historia</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_2_1_title">2.1 Patrimonio Arqueológico e Histórico</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_2_1_desc">Sitiología sagrada y legado cultural de la civilización Muisca en Suamox.</p>
             </div>
             <div id="grid-patrimonio" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -222,9 +237,9 @@
         <!-- 5. SUBSECTION: TRADICIONES ARTESANALES (2.2) -->
         <section id="page-tradiciones" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Sección 2: Cultura e Historia</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_2_2_title">2.2 Tradiciones Artesanales y Saberes</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_2_2_desc">Expresiones artesanales, tejeduría en lana y alfarería tradicional.</p>
+                <span class="text-xs font-black text-amber-600 uppercase tracking-widest bg-amber-50 px-3 py-1 rounded-md border border-amber-100">Sección 2: Cultura e Historia</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_2_2_title">2.2 Tradiciones Artesanales y Saberes</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_2_2_desc">Expresiones artesanales, tejeduría en lana y alfarería tradicional.</p>
             </div>
             <div id="grid-tradiciones" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -232,9 +247,9 @@
         <!-- 6. SUBSECTION: PLATOS TÍPICOS (3.1) -->
         <section id="page-platos-tipicos" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-red-600 uppercase tracking-widest">Sección 3: Gastronomía</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_3_1_title">3.1 Platos Típicos y Autóctonos</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_3_1_desc">La auténtica sazón boyacense con ingredientes locales de la sabana.</p>
+                <span class="text-xs font-black text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1 rounded-md border border-red-100">Sección 3: Gastronomía</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_3_1_title">3.1 Platos Típicos y Autóctonos</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_3_1_desc">La auténtica sazón boyacense con ingredientes locales de la sabana.</p>
             </div>
             <div id="grid-platos-tipicos" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -242,9 +257,9 @@
         <!-- 7. SUBSECTION: CAFÉS Y POSTRES (3.2) -->
         <section id="page-cafes-postres" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-red-600 uppercase tracking-widest">Sección 3: Gastronomía</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_3_2_title">3.2 Cafés Especiales y Repostería</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_3_2_desc">Espacios acogedores para degustar café de origen y almojábanas calientes.</p>
+                <span class="text-xs font-black text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1 rounded-md border border-red-100">Sección 3: Gastronomía</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_3_2_title">3.2 Cafés Especiales y Repostería</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_3_2_desc">Espacios acogedores para degustar café de origen y almojábanas calientes.</p>
             </div>
             <div id="grid-cafes-postres" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -252,9 +267,9 @@
         <!-- 8. SUBSECTION: FESTIVIDADES ANUALES (4.1) -->
         <section id="page-festividades" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Sección 4: Eventos y Festivales</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_4_1_title">4.1 Festividades Anuales y Culturales</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_4_1_desc">Celebraciones icónicas que reúnen la música, danza y tradición del municipio.</p>
+                <span class="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-blue-100">Sección 4: Eventos y Festivales</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_4_1_title">4.1 Festividades Anuales y Culturales</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_4_1_desc">Celebraciones icónicas que reúnen la música, danza y tradición del municipio.</p>
             </div>
             <div id="grid-festividades" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -262,9 +277,9 @@
         <!-- 9. SUBSECTION: DEPORTES Y AVENTURA (4.2) -->
         <section id="page-deportes-aventura" class="page-view">
             <div class="mb-8">
-                <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Sección 4: Eventos y Festivales</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="sec_4_2_title">4.2 Eventos Deportivos y Aventura</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="sec_4_2_desc">Encuentros de ciclomontañismo, atletismo y competencias regionales.</p>
+                <span class="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-blue-100">Sección 4: Eventos y Festivales</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="sec_4_2_title">4.2 Eventos Deportivos y Aventura</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="sec_4_2_desc">Encuentros de ciclomontañismo, atletismo y competencias regionales.</p>
             </div>
             <div id="grid-deportes-aventura" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
@@ -272,11 +287,11 @@
         <!-- 10. MAPA INTERACTIVO DE RUTAS -->
         <section id="page-mapa-interactivo" class="page-view">
             <div class="mb-6">
-                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Sistema de Geolocalización</span>
-                <h1 class="text-3xl font-extrabold text-slate-900 mt-1" data-i18n="map_page_title">Mapa Interactivo de Experiencias y Rutas</h1>
-                <p class="text-slate-600 mt-2 text-sm" data-i18n="map_page_desc">Haz clic en los marcadores interactivos para explorar cada punto de interés turístico en Sogamoso y sus alrededores.</p>
+                <span class="text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-md border border-emerald-100">Sistema de Geolocalización</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 mt-2" data-i18n="map_page_title">Mapa Interactivo de Experiencias y Rutas</h1>
+                <p class="text-slate-600 mt-1 text-sm" data-i18n="map_page_desc">Haz clic en los marcadores interactivos para explorar cada punto de interés turístico en Sogamoso y sus alrededores.</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl shadow-xl border border-slate-200">
+            <div class="bg-white p-3 rounded-3xl shadow-2xl border border-slate-200">
                 <div id="interactive-map"></div>
             </div>
         </section>
@@ -289,7 +304,7 @@
                 </h1>
                 
                 <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
-                    <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-emerald-500 shadow-sm space-y-1">
+                    <div class="bg-slate-50 p-6 rounded-2xl border-l-4 border-emerald-500 shadow-sm space-y-2">
                         <h3 class="font-bold text-slate-900 text-base" data-i18n="cred_subtitle">Desarrollo del Proyecto Multimedia</h3>
                         <p><strong data-i18n="cred_author_label">Estudiante:</strong> David Santiago Camacho Dávila</p>
                         <p><strong data-i18n="cred_course_label">Curso:</strong> Aplicaciones Multimedia (Código 213026)</p>
@@ -298,7 +313,7 @@
                     </div>
 
                     <h2 class="text-lg font-bold text-slate-900 pt-4 border-t" data-i18n="cred_ref_title">Referencias Bibliográficas & Fuentes (Normas APA 7ma Ed.)</h2>
-                    <ul class="list-disc pl-5 space-y-3 font-mono text-xs">
+                    <ul class="list-disc pl-5 space-y-3 font-mono text-xs text-slate-600">
                         <li>Alcaldía Mayor de Sogamoso. (2024). <em>Plan de Desarrollo Turístico y Cultural del Municipio de Sogamoso, Boyacá: Suamox Territorio del Sol</em>. Imprenta Municipal de Sogamoso.</li>
                         <li>Instituto Colombiano de Antropología e Historia [ICANH]. (2022). <em>Parque Arqueológico Templo del Sol Suamox: Guía histórica, patrimonial y cosmovisión Muisca</em>. Ministerio de Cultura de Colombia.</li>
                         <li>Unsplash & Pexels. (2026). <em>Repositorio de imágenes de alta resolución bajo licencia Creative Commons Zero (CC0) para producción multimedia educativa</em>. https://unsplash.com</li>
@@ -320,7 +335,7 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Data Store AMPLIADA Y CORREGIDA CON UBICACIONES Y TRADUCCIONES EXACTAS
+        // Data Store AMPLIADA Y CORREGIDA CON UBICACIONES, IMÁGENES ESTABLES Y TRADUCCIONES EXACTAS
         const experiencesData = {
             "rutas-ecologicas": [
                 {
@@ -331,7 +346,7 @@
                     desc_en: "Extensive 8.5-kilometer high-mountain hiking trail traversing primary Andean oak forest relics and pristine natural water springs. This ecosystem harbors endemic wildlife species including the Boyacá brushfinch and hummingbirds. Hikers ascend moderate slopes enveloped in native understory flora. Hikers are required to wear waterproof boots with high-grip soles, carry personal hydration, and apply UV sun protection.",
                     detail_es: "⏱️ Horario recomendado: 06:00 - 12:00 | 📈 Dificultad: Media-Alta | 📍 Altitud máxima: 2.850 msnm | 🎫 Acceso: Libre",
                     detail_en: "⏱️ Recommended Hours: 06:00 - 12:00 | 📈 Difficulty: Medium-High | 📍 Max Elevation: 2,850 m.a.s.l. | 🎫 Entry: Free",
-                    img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7250, lng: -72.9200, location: "Sector Rural La Pillama, Sogamoso"
                 },
@@ -339,11 +354,11 @@
                     id: 2,
                     title_es: "Caminata al Cerro del Chinchanal",
                     title_en: "Chinchanal Hill Summit Hike",
-                    desc_es: "Mirador natural estratégico situado a 2.950 metros sobre el nivel del mar que domina una panorámica completa de 360 grados sobre el Valle de Sugamuxi y las sierras circundantes. Históricamente, este cerro funcionó como un punto ceremonial y de observación astronómica Muisca. La caminata implica un ascenso sustained por senderos de herradura rodeados de arbustos altoandinos. Es un enclave excepcional para la fotografía de paisaje durante la salida y puesta del sol.",
+                    desc_es: "Mirador natural estratégico situado a 2.950 metros sobre el nivel del mar que domina una panorámica completa de 360 grados sobre el Valle de Sugamuxi y las sierras circundantes. Históricamente, este cerro funcionó como un punto ceremonial y de observación astronómica Muisca. La caminata implica un ascenso sostenido por senderos de herradura rodeados de arbustos altoandinos. Es un enclave excepcional para la fotografía de paisaje durante la salida y puesta del sol.",
                     desc_en: "Strategic natural vantage point situated at 2,950 meters above sea level offering panoramic 360-degree views of the entire Sugamuxi Valley and surrounding mountain ranges. Historically, this peak functioned as a Muisca ceremonial observation post. The hike involves a continuous ascent along bridle paths surrounded by high-Andean shrubs. Exceptionally suited for landscape photography at sunrise and sunset.",
                     detail_es: "⏱️ Duración: 3.5 a 4 horas | 📈 Dificultad: Media | 🎒 Equipamiento: Chaqueta cortavientos y bastones de trekking",
                     detail_en: "⏱️ Duration: 3.5 to 4 hours | 📈 Difficulty: Medium | 🎒 Gear: Windproof jacket and trekking poles",
-                    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7100, lng: -72.9400, location: "Vereda Moniquirá, Sogamoso"
                 },
@@ -355,7 +370,7 @@
                     desc_en: "High-mountain neotropical ecosystem world-renowned for its vast valleys of century-old frailejones (Espeletia) and glacial lakes. Beyond its environmental role in regional water regulation, this sanctuary preserves original stone trails of the 1819 Liberation Campaign. Due to extreme alpine weather and low temperatures, entrance is regulated and local certified guides are strictly recommended.",
                     detail_es: "⏱️ Salidas: 05:00 AM | 📈 Dificultad: Alta | 🌡️ Temperatura: 4°C a 12°C | 🧭 Guía local obligatorio",
                     detail_en: "⏱️ Departure: 05:00 AM | 📈 Difficulty: High | 🌡️ Temp Range: 4°C to 12°C | 🧭 Certified local guide required",
-                    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7400, lng: -72.9000, location: "Jurisdicción Páramo de Pisba"
                 }
@@ -369,7 +384,7 @@
                     desc_en: "The civic, cultural, and historical epicenter of the city. Villa Square features a wide architectural plaza encircled by colonial and republican structures. The majestic San Martín de Tours Cathedral showcases an imposing facade carved from local quarry stone and a three-nave interior with carved wooden altars. It serves as the primary gathering place for civic events and evening strolls.",
                     detail_es: "⏱️ Horario Catedral: 07:00 - 19:00 | 🏛️ Estilo: Neoclásico con piedra cantera | 🎟️ Entrada: Gratuita",
                     detail_en: "⏱️ Cathedral Hours: 07:00 - 19:00 | 🏛️ Style: Neoclassical carved stone | 🎟️ Admission: Free",
-                    img: "https://images.unsplash.com/photo-1548625361-1882f0d9c490?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1548625361-1882f0d9c490?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7153, lng: -72.9333, location: "Centro Histórico, Sogamoso"
                 },
@@ -381,7 +396,7 @@
                     desc_en: "Main pedestrian corridor shaping Sogamoso's urban social life. Spanning over 800 pedestrianized meters, it links primary commercial centers with civic squares. The promenade features specialty coffee shops, artisan arcades, bookstores, and outdoor steel sculptures honoring the region's metallurgical heritage. Equipped with shaded seating areas and native flora.",
                     detail_es: "⏱️ Actividad recomendada: 09:00 - 20:00 | ☕ Servicios: Cafés de origen, tiendas y zonas Wi-Fi",
                     detail_en: "⏱️ Peak Hours: 09:00 - 20:00 | ☕ Amenities: Specialty coffee, artisan shops & Wi-Fi zones",
-                    img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7170, lng: -72.9310, location: "Carrera 11 entre Calles 11 y 15"
                 },
@@ -393,7 +408,7 @@
                     desc_en: "Central hub for agricultural trade and living culinary heritage of Sugamuxi. In this massive indoor market, hundreds of local farmers gather to sell native potato varieties, Andean tubers (cubios, ibias, chuguas), fresh vegetables, and fruits grown across Boyacá. It features a traditional food hall serving authentic regional breakfast and lunch dishes.",
                     detail_es: "⏱️ Días de mercado principal: Martes y Sábado (05:00 - 16:00) | 🥕 Gastronomía popular campesina",
                     detail_en: "⏱️ Main Market Days: Tuesdays & Saturdays (05:00 - 16:00) | 🥕 Traditional farmer gastronomy",
-                    img: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7185, lng: -72.9350, location: "Calle 6 con Carrera 13, Sogamoso"
                 }
@@ -407,7 +422,7 @@
                     desc_en: "Heritage institution founded in 1942 by renowned anthropologist Eliécer Silva Célis. Built upon the sacred site of the ancient Muisca High Priest residence, it preserves an extraordinary collection of over 4,000 archaeological artifacts including pre-Columbian goldwork, ceremonial ceramics, daily tools, complex cotton textiles, and preserved ancient indigenous mummies.",
                     detail_es: "⏱️ Martes a Domingo: 09:00 - 17:00 | 🎟️ Tarifa: $12.000 COP (Descuento estudiantes) | 🎙️ Servicio de guía",
                     detail_en: "⏱️ Tue - Sun: 09:00 - 17:00 | 🎟️ Fee: $12,000 COP (Student discount available) | 🎙️ Guided tours",
-                    img: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7220, lng: -72.9280, location: "Calle 19 # 3-101, Sogamoso"
                 },
@@ -419,7 +434,7 @@
                     desc_en: "Full-scale scientific reconstruction of the sacred temple dedicated to Sun deity Xué, originally constructed using heavy guayacan timber, bahareque walls, and an intricate conical thatched roof. This site formed the primary spiritual and astronomical center of the Muisca Confederation prior to its 16th-century destruction. Surrounding grounds include interpretive paths and shaft tombs.",
                     detail_es: "⏱️ Incluido en el recorrido del Museo Suamox | ☀️ Ritual del Sol en solsticios y equinoccios",
                     detail_en: "⏱️ Included with Suamox Museum admission | ☀️ Sun rituals during solstices and equinoxes",
-                    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7230, lng: -72.9270, location: "Parque Arqueológico Suamox"
                 },
@@ -431,7 +446,7 @@
                     desc_en: "Large-scale public monument created as a tribute to indigenous Muisca women and traditional weaving techniques using fique and natural plant fibers. The sculpture honors the traditional bag as a sacred vessel carrying seeds, food, and ancestral wisdom passed through generations. Located in a landscaped park featuring seating and educational panels on pre-Columbian textile arts.",
                     detail_es: "⏱️ Acceso permanente 24/7 | 📍 Ubicación: Entrada principal a la ciudad por la zona norte",
                     detail_en: "⏱️ Open Access 24/7 | 📍 Location: Northern city entrance avenue park",
-                    img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7130, lng: -72.9370, location: "Glorieta Norte, Entrada a Sogamoso"
                 }
@@ -445,7 +460,7 @@
                     desc_en: "Immersive experience inside family-run workshops where artisan masters preserve the ancestral process of virgin sheep wool transformation. Visitors witness live sheep shearing, cleaning with natural plant soaps, manual spinning on wheels or spindles, and natural dyeing using botanical and mineral extracts (cochineal, walnut, alder) before loom-weaving premium Boyacá ponchos.",
                     detail_es: "⏱️ Horario de visitas: 08:30 - 17:00 | 🧶 Posibilidad de elaborar muestra tejida en taller interactivo",
                     detail_en: "⏱️ Visiting Hours: 08:30 - 17:00 | 🧶 Hands-on experience to weave a souvenir sample on loom",
-                    img: "https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7300, lng: -72.9300, location: "Sector Tradicional Vereda El Carmen"
                 },
@@ -457,7 +472,7 @@
                     desc_en: "Artisan community situated in the Morcá rural district, where multi-generational families shape clay harvested from local deposits. Utilizing techniques inherited from Muisca potters and refined during colonial times, craftspeople make utilitarian cooking pots for regional stews, traditional bowls, rustic dishware, and decorative figurines fired in traditional wood-burning kilns.",
                     detail_es: "⏱️ Horarios: Lunes a Sábado (08:00 - 18:00) | 🏺 Venta directa de piezas y arcilla cruda para modelar",
                     detail_en: "⏱️ Hours: Mon - Sat (08:00 - 18:00) | 🏺 Direct sales of pottery and raw clay for sculpting",
-                    img: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.6900, lng: -72.9000, location: "Vereda Morcá Sector Central, Sogamoso"
                 },
@@ -469,7 +484,7 @@
                     desc_en: "Permanent artisan collective market bringing together work from over 35 workshops and producer families across the Sugamuxi Province. Collection includes fine basketry woven from esparto grass fibers, decorative wood carvings, hand-tooled leather goods, handcrafted carved coal jewelry, and pure organic honey harvested in regional apiaries.",
                     detail_es: "⏱️ Horario comercial: 09:00 - 19:30 (Jornada continua) | 💳 Acepta tarjetas de crédito",
                     detail_en: "⏱️ Operating Hours: 09:00 - 19:30 (Continuous) | 💳 Accepts credit card payments",
-                    img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7160, lng: -72.9320, location: "Carrera 11 # 12-45, Centro"
                 }
@@ -483,7 +498,7 @@
                     desc_en: "Flagship and most elaborate dish of Andean Boyacá gastronomy, slow-cooked in deep clay pots. The recipe fuses an assortment of indigenous Andean tubers (cubios, ibias, chuguas, and native potatoes) combined with sweet corn on the cob, fresh fava beans, and cuts of beef, pork, and smoked bacon, topped with a seasoned scallion and tomato sauce.",
                     detail_es: "🍽️ Porción abundante | 📍 Recomendado: Restaurantes campestres del sector rural y centro",
                     detail_en: "🍽️ Generous portion size | 📍 Recommended: Countryside restaurants and city center",
-                    img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7150, lng: -72.9330, location: "Restaurantes Tradicionales Centro Histórico"
                 },
@@ -495,7 +510,7 @@
                     desc_en: "Iconic savory pastry made from stone-ground yellow cornmeal blended with generous amounts of fresh cow milk curd cheese and a light touch of grated panela cane sugar. Shaped into thick patties and slow-grilled over charcoal embers or hot stones until achieving a golden crunchy crust with a soft melt-in-your-mouth cheese center.",
                     detail_es: "⏱️ Servicio caliente todo el día | ☕ Acompañante tradicional del chocolate de agua con albahaca",
                     detail_en: "⏱️ Served hot all day long | ☕ Perfect pairing with hot spiced chocolate or coffee",
-                    img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7200, lng: -72.9350, location: "Paradero Tradicional La Arepa, Sogamoso"
                 },
@@ -507,7 +522,7 @@
                     desc_en: "Thick, hearty, and restorative soup made from cracked husked wheat grains. Slow-simmered for hours with pork spine ribs, whole native potatoes, green peas, fava beans, cabbage leaves, and a bundle of finely chopped fresh herbs (wild cilantro and guasca). Served hot in traditional clay bowls alongside spicy homemade chili salsa.",
                     detail_es: "⏱️ Tradición dominical campesina | 🍲 Se sirve como plato principal al almuerzo",
                     detail_en: "⏱️ Sunday farmer tradition | 🍲 Served as a main lunch course",
-                    img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7140, lng: -72.9320, location: "Piqueteaderos Tradicionales de la Calle 11"
                 }
@@ -521,7 +536,7 @@
                     desc_en: "Characteristic sweet-savory pairing enjoyed during Boyacá afternoons. The almojábana is a baked cheese bread made from cassava starch, corn flour, and fresh curd cheese. Paired with masato, a traditional slightly fermented rice or corn drink spiced with cloves, cinnamon sticks, and unrefined cane sugar.",
                     detail_es: "⏱️ Horario de mayor frescura: 15:30 - 18:00 (Recién salidos del horno)",
                     detail_en: "⏱️ Peak Freshness Hours: 15:30 - 18:00 (Freshly baked out of the oven)",
-                    img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7160, lng: -72.9340, location: "Panaderías del Parque de la Villa"
                 },
@@ -533,7 +548,7 @@
                     desc_en: "Specialty coffee houses celebrating Arabica coffee beans grown in high-altitude mountain microclimates across Boyacá. Menus feature manual extraction methods (V60, Chemex, Aeropress, French Press) emphasizing sweet caramel, citrus, and floral tasting notes. Guided coffee cupping workshops led by certified baristas are available.",
                     detail_es: "⏱️ Horario: 08:00 - 21:00 | 📶 Ambiente adecuado para trabajo remoto y lectura",
                     detail_en: "⏱️ Hours: 08:00 - 21:00 | 📶 Workspace friendly with Wi-Fi and quiet atmosphere",
-                    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7170, lng: -72.9300, location: "Zona Rosa Calle 12, Sogamoso"
                 },
@@ -545,7 +560,7 @@
                     desc_en: "Confectionery tradition celebrating cold-climate exotic fruits cultivated along Andean slopes. Highlights include feijoa mousses, preserved sweet papayuela and curuba fruits in syrup, alongside traditional dulce de leche (arequipe) hand-stirred for hours in heavy copper kettles using whole farm milk.",
                     detail_es: "⏱️ Venta en frascos de vidrio empacados al vacío ideales para obsequio",
                     detail_en: "⏱️ Vacuum-sealed glass jars available, perfect for travel souvenirs",
-                    img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7180, lng: -72.9290, location: "Dulcerías de la Carrera 11, Sogamoso"
                 }
@@ -559,7 +574,7 @@
                     desc_en: "The primary cultural festival of the municipality, held annually in July. The celebration honors Sogamoso's dual identity: its mythical Muisca indigenous heritage as Sun worshippers and its modern steel industrial legacy. For an entire week, the city hosts float parades, traditional folklore dance troupes, artisan expos, and major outdoor musical concerts.",
                     detail_es: "🗓️ Fecha: Mediados de Julio (Anual) | 📍 Escenarios: Plaza de la Villa y Tarima de Eventos",
                     detail_en: "🗓️ Dates: Mid-July (Annual) | 📍 Venues: Villa Square and Main Event Stage",
-                    img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7150, lng: -72.9330, location: "Plaza de Eventos y Calles Principales"
                 },
@@ -571,7 +586,7 @@
                     desc_en: "Rural community festival reviving the ancient Muisca 'Huan' ritual, a ceremonial offering of gratitude to Mother Earth (Pachamama) for the annual harvests. The festival features live Carranga folk music competitions, traditional Boyacá poetry duels, live clay sculpting demonstrations, and regional culinary judging.",
                     detail_es: "🗓️ Fecha: Mes de Octubre | 🌾 Ambiente 100% campesino y autóctono",
                     detail_en: "🗓️ Dates: October | 🌾 100% authentic rural folk atmosphere",
-                    img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.6920, lng: -72.9010, location: "Plaza Principal de la Vereda Morcá"
                 },
@@ -583,7 +598,7 @@
                     desc_en: "December holiday tradition where Sogamoso transforms with large-scale light installations decorating squares and avenues. During the nine nights preceding Christmas (Dec 16-24), rural districts and neighborhoods organize parades featuring decorated carts, costumed folk groups, live orchestra street dances, and traditional holiday treats.",
                     detail_es: "🗓️ Temporada: 07 de Diciembre al 06 de Enero | 🎄 Iluminación nocturna desde las 18:30",
                     detail_en: "🗓️ Season: December 7th to January 6th | 🎄 Lights illuminated nightly from 18:30",
-                    img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7155, lng: -72.9335, location: "Parques Principales y Centro Histórico"
                 }
@@ -597,7 +612,7 @@
                     desc_en: "Multi-stage road cycling race registered on the Colombian Cycling Federation national calendar. Attracts professional and youth cyclists competing on demanding high-altitude Andean mountain passes featuring gradients exceeding 9%. Stages cross Sogamoso's mountainous terrain and neighboring towns.",
                     detail_es: "🗓️ Fecha variable (Primer semestre) | 🚴 Exigencia: Alto rendimiento deportivo",
                     detail_en: "🗓️ Variable Dates (First Semester) | 🚴 Category: Professional high-performance",
-                    img: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7200, lng: -72.9400, location: "Rutas Nacionales y Circuito Urbano"
                 },
@@ -609,7 +624,7 @@
                     desc_en: "A 45-kilometer cross-country mountain bike trail starting in urban Sogamoso at 2,560 m.a.s.l. and ascending along dirt trails, rural farm roads, and pine forests to reach the shores of Lake Tota at 3,015 m.a.s.l. Requires a mountain bike equipped with front suspension and strong cardiovascular conditioning.",
                     detail_es: "⏱️ Tiempo estimado: 4 a 6 horas | 📈 Desnivel positivo acumulado: +1.100 m | 🛠️ Soporte técnico",
                     detail_en: "⏱️ Estimated Time: 4 to 6 hours | 📈 Elevation Gain: +1,100 m | 🛠️ Mechanical support required",
-                    img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7000, lng: -72.9100, location: "Salida Sogamoso hacia Lago de Tota"
                 },
@@ -621,7 +636,7 @@
                     desc_en: "Natural rock climbing crag featuring vertical sandstone walls. Houses over 25 equipped sport climbing routes with fixed expansion bolts, ranging in difficulty from 5.8 to 5.12c (YDS scale). A managed climbing area suitable for sport lead climbing and top-roping with views of the valley.",
                     detail_es: "⏱️ Acceso: 07:00 - 17:00 | 🧗 Uso obligatorio de casco, arnés y cuerdas certificadas (UIAA)",
                     detail_en: "⏱️ Access: 07:00 - 17:00 | 🧗 Helmet, harness & UIAA certified dynamic ropes mandatory",
-                    img: "https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600&q=80",
+                    img: "https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=800&q=80",
                     attribution: "Foto: Unsplash (Licencia CC0)",
                     lat: 5.7350, lng: -72.9150, location: "Farallones del Norte, Sogamoso"
                 }
@@ -716,6 +731,12 @@
             document.getElementById('mobile-menu').classList.add('hidden');
         }
 
+        // Fallback en caso de fallo al cargar una imagen
+        function handleImageError(imgElement) {
+            imgElement.onerror = null;
+            imgElement.src = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80';
+        }
+
         // Render Experience Cards con detalles profundos
         function renderCards() {
             Object.keys(experiencesData).forEach(key => {
@@ -723,27 +744,27 @@
                 if (!container) return;
                 
                 container.innerHTML = experiencesData[key].map(item => `
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition border border-slate-100 flex flex-col justify-between">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 border border-slate-200/80 flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-48 overflow-hidden bg-slate-100">
-                                <img src="${item.img}" alt="${item.title_es}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                                <span class="absolute top-3 right-3 bg-slate-900/80 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur font-mono">
+                            <div class="relative h-52 overflow-hidden bg-slate-900">
+                                <img src="${item.img}" alt="${item.title_es}" onerror="handleImageError(this)" loading="lazy" class="w-full h-full object-cover group-hover:scale-108 transition duration-500 opacity-90 group-hover:opacity-100">
+                                <span class="absolute top-3 right-3 bg-slate-900/80 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur font-mono border border-white/10">
                                     ${item.attribution}
                                 </span>
-                                <span class="absolute bottom-3 left-3 bg-slate-900/90 text-emerald-400 text-xs px-2.5 py-1 rounded-md backdrop-blur font-semibold">
-                                    <i class="fa-solid fa-location-dot"></i> ${item.location}
+                                <span class="absolute bottom-3 left-3 bg-slate-900/90 text-emerald-300 text-xs px-3 py-1 rounded-lg backdrop-blur font-bold border border-emerald-500/30 flex items-center gap-1.5 shadow-md">
+                                    <i class="fa-solid fa-location-dot text-emerald-400"></i> ${item.location}
                                 </span>
                             </div>
                             <div class="p-6">
-                                <h3 class="font-black text-slate-900 text-lg mb-2">${currentLang === 'es' ? item.title_es : item.title_en}</h3>
+                                <h3 class="font-black text-slate-900 text-lg mb-2.5 group-hover:text-emerald-600 transition">${currentLang === 'es' ? item.title_es : item.title_en}</h3>
                                 <p class="text-slate-600 text-xs leading-relaxed mb-4">${currentLang === 'es' ? item.desc_es : item.desc_en}</p>
-                                <div class="bg-emerald-50 text-emerald-800 text-[11px] p-2.5 rounded-lg border border-emerald-100 font-medium leading-normal">
+                                <div class="bg-slate-50 text-slate-700 text-[11px] p-3 rounded-xl border border-slate-200/80 font-medium leading-normal">
                                     ${currentLang === 'es' ? item.detail_es : item.detail_en}
                                 </div>
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="focusOnMap(${item.lat}, ${item.lng}, '${item.title_es}')" class="w-full py-2.5 rounded-xl border border-emerald-500/40 text-emerald-600 hover:bg-emerald-500 hover:text-white font-bold text-xs transition flex items-center justify-center gap-2">
+                            <button onclick="focusOnMap(${item.lat}, ${item.lng}, '${item.title_es.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl border border-emerald-500/40 text-emerald-700 hover:bg-emerald-500 hover:text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-2 bg-emerald-50/50 shadow-sm">
                                 <i class="fa-solid fa-map-pin"></i> <span>${i18n[currentLang].btn_view_map_point}</span>
                             </button>
                         </div>
@@ -808,11 +829,11 @@
                 const desc = currentLang === 'es' ? exp.desc_es : exp.desc_en;
                 
                 marker.bindPopup(`
-                    <div style="width:220px">
-                        <img src="${exp.img}" style="width:100%; height:110px; object-fit:cover; border-radius:8px; margin-bottom:6px">
-                        <strong style="font-size:12px; font-family:sans-serif; color:#0f172a">${title}</strong>
+                    <div style="width:230px; font-family:sans-serif;">
+                        <img src="${exp.img}" onerror="handleImageError(this)" style="width:100%; height:110px; object-fit:cover; border-radius:8px; margin-bottom:8px">
+                        <strong style="font-size:13px; color:#0f172a; display:block; line-height:1.2; font-weight:800">${title}</strong>
                         <p style="font-size:10px; color:#475569; margin-top:4px; line-height:1.3">${desc.substring(0, 110)}...</p>
-                        <p style="font-size:9px; color:#059669; font-weight:bold; margin-top:4px">📍 ${exp.location}</p>
+                        <p style="font-size:9px; color:#059669; font-weight:bold; margin-top:6px; background:#ecfdf5; padding:4px 6px; border-radius:4px">📍 ${exp.location}</p>
                     </div>
                 `);
             });
