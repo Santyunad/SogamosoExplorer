@@ -34,7 +34,6 @@
             padding: 4px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
@@ -62,9 +61,8 @@
 
                 <!-- Navigation Links (Desktop) -->
                 <nav class="hidden lg:flex space-x-1 items-center font-medium text-xs">
-                    <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg hover:bg-slate-800 transition" data-page="home" data-i18n="nav_home">Inicio</button>
+                    <button onclick="navigateTo('home')" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition" data-i18n="nav_home">Inicio</button>
                     
-                    <!-- Dropdown Rutas -->
                     <div class="relative group">
                         <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
                             <span data-i18n="nav_rutas">Rutas Turísticas</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
@@ -75,7 +73,6 @@
                         </div>
                     </div>
 
-                    <!-- Dropdown Cultura -->
                     <div class="relative group">
                         <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
                             <span data-i18n="nav_cultura">Cultura & Historia</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
@@ -86,7 +83,6 @@
                         </div>
                     </div>
 
-                    <!-- Dropdown Gastronomía -->
                     <div class="relative group">
                         <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
                             <span data-i18n="nav_gastronomia">Gastronomía</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
@@ -97,7 +93,6 @@
                         </div>
                     </div>
 
-                    <!-- Dropdown Eventos -->
                     <div class="relative group">
                         <button class="px-3 py-2 rounded-lg hover:bg-slate-800 transition flex items-center gap-1.5">
                             <span data-i18n="nav_eventos">Eventos & Festivales</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
@@ -142,7 +137,7 @@
         </div>
     </header>
 
-    <!-- GLOBAL REAL-TIME SEARCH BAR (MEJORA CHK-01) -->
+    <!-- BARRA DE BÚSQUEDA Y FILTRO EN TIEMPO REAL -->
     <div class="bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -177,7 +172,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-        <!-- SEARCH RESULTS VIEW (MEJORA CHK-01) -->
+        <!-- VISTA DE RESULTADOS DE BÚSQUEDA -->
         <section id="page-search-results" class="page-view">
             <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
@@ -209,7 +204,6 @@
                 </div>
             </div>
 
-            <!-- Categories Overview Grid (MEJORA CHK-03: Alto contraste WCAG AAA) -->
             <h2 class="text-2xl font-black mb-6 text-slate-900 flex items-center gap-3">
                 <i class="fa-solid fa-layer-group text-emerald-700"></i> <span data-i18n="section_explorer_title">Explora por Categorías</span>
             </h2>
@@ -245,7 +239,7 @@
             </div>
         </section>
 
-        <!-- 2. SUBSECTION: RUTAS ECOLÓGICAS (1.1) -->
+        <!-- 2. RUTAS ECOLÓGICAS (1.1) -->
         <section id="page-rutas-ecologicas" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-emerald-800 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-md border border-emerald-200">Sección 1: Rutas Turísticas</span>
@@ -255,7 +249,7 @@
             <div id="grid-rutas-ecologicas" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 3. SUBSECTION: RUTAS URBANAS (1.2) -->
+        <!-- 3. RUTAS URBANAS (1.2) -->
         <section id="page-rutas-urbanas" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-emerald-800 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-md border border-emerald-200">Sección 1: Rutas Turísticas</span>
@@ -265,7 +259,7 @@
             <div id="grid-rutas-urbanas" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 4. SUBSECTION: PATRIMONIO ARQUEOLÓGICO (2.1) -->
+        <!-- 4. PATRIMONIO ARQUEOLÓGICO (2.1) -->
         <section id="page-patrimonio" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-amber-800 uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-md border border-amber-200">Sección 2: Cultura e Historia</span>
@@ -275,7 +269,7 @@
             <div id="grid-patrimonio" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 5. SUBSECTION: TRADICIONES ARTESANALES (2.2) -->
+        <!-- 5. TRADICIONES ARTESANALES (2.2) -->
         <section id="page-tradiciones" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-amber-800 uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-md border border-amber-200">Sección 2: Cultura e Historia</span>
@@ -285,7 +279,7 @@
             <div id="grid-tradiciones" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 6. SUBSECTION: PLATOS TÍPICOS (3.1) -->
+        <!-- 6. PLATOS TÍPICOS (3.1) -->
         <section id="page-platos-tipicos" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-red-800 uppercase tracking-widest bg-red-100 px-3 py-1 rounded-md border border-red-200">Sección 3: Gastronomía</span>
@@ -295,7 +289,7 @@
             <div id="grid-platos-tipicos" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 7. SUBSECTION: CAFÉS Y POSTRES (3.2) -->
+        <!-- 7. CAFÉS Y POSTRES (3.2) -->
         <section id="page-cafes-postres" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-red-800 uppercase tracking-widest bg-red-100 px-3 py-1 rounded-md border border-red-200">Sección 3: Gastronomía</span>
@@ -305,7 +299,7 @@
             <div id="grid-cafes-postres" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 8. SUBSECTION: FESTIVIDADES ANUALES (4.1) -->
+        <!-- 8. FESTIVIDADES ANUALES (4.1) -->
         <section id="page-festividades" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-blue-800 uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-md border border-blue-200">Sección 4: Eventos y Festivales</span>
@@ -315,7 +309,7 @@
             <div id="grid-festividades" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
-        <!-- 9. SUBSECTION: DEPORTES Y AVENTURA (4.2) -->
+        <!-- 9. DEPORTES Y AVENTURA (4.2) -->
         <section id="page-deportes-aventura" class="page-view">
             <div class="mb-8">
                 <span class="text-xs font-black text-blue-800 uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-md border border-blue-200">Sección 4: Eventos y Festivales</span>
@@ -376,9 +370,7 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Base de Datos Optimizada con URLs en formato WebP (MEJORA CHK-05)
         const experiencesData = {
             "rutas-ecologicas": [
                 {
@@ -686,12 +678,10 @@
             ]
         };
 
-        // State Management
         let currentLang = 'es';
         let mapInstance = null;
         let mapMarkers = [];
 
-        // Diccionarios Bilingües Completos (MEJORA CHK-06)
         const i18n = {
             es: {
                 nav_home: "Inicio", nav_rutas: "Rutas Turísticas", nav_rutas_eco: "1.1 Rutas Ecológicas",
@@ -767,7 +757,6 @@
             }
         };
 
-        // Navigation Router SPA con sincronización de historial Hash (MEJORA CHK-04)
         function navigateTo(pageId, updateHash = true) {
             document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
             const target = document.getElementById('page-' + pageId);
@@ -784,7 +773,6 @@
             document.getElementById('mobile-menu').classList.add('hidden');
         }
 
-        // Escuchar botón Atrás / Adelante del navegador (MEJORA CHK-04)
         window.addEventListener('hashchange', () => {
             const hashPage = window.location.hash.replace('#', '') || 'home';
             if (document.getElementById('page-' + hashPage)) {
@@ -792,7 +780,6 @@
             }
         });
 
-        // Respaldo vectorial local SVG sin dependencia de red (MEJORA CHK-05)
         function handleImageError(imgElement) {
             imgElement.onerror = null;
             const svgFallback = encodeURIComponent(`
@@ -807,7 +794,6 @@
             imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + svgFallback;
         }
 
-        // Plantilla de Tarjeta con Contraste WCAG AAA y Botón GPS (MEJORAS CHK-02 y CHK-03)
         function createCardHTML(item) {
             const title = currentLang === 'es' ? item.title_es : item.title_en;
             const desc = currentLang === 'es' ? item.desc_es : item.desc_en;
@@ -846,7 +832,6 @@
             `;
         }
 
-        // Renderizar todas las tarjetas por categoría
         function renderCards() {
             Object.keys(experiencesData).forEach(key => {
                 const container = document.getElementById('grid-' + key);
@@ -855,7 +840,6 @@
             });
         }
 
-        // Buscador y Filtro Dinámico en Tiempo Real (MEJORA CHK-01)
         function handleGlobalSearch(query) {
             const cleanQuery = query.trim().toLowerCase();
             const selectedCategory = document.getElementById('category-filter-select').value;
@@ -914,7 +898,6 @@
             navigateTo('home');
         }
 
-        // Toggle Language (ES / EN)
         function toggleLanguage() {
             currentLang = currentLang === 'es' ? 'en' : 'es';
             document.getElementById('lang-btn').innerText = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
@@ -940,7 +923,6 @@
             }
         }
 
-        // Initialize Leaflet Map
         function initMap() {
             if (mapInstance) {
                 mapInstance.invalidateSize();
@@ -964,7 +946,6 @@
             updateMapPopups();
         }
 
-        // Popups del Mapa con Enlace Directo a Ruta GPS (MEJORA CHK-02)
         function updateMapPopups() {
             mapMarkers.forEach(marker => {
                 const exp = marker.expData;
@@ -987,7 +968,6 @@
             });
         }
 
-        // Focus Map on specific card click
         function focusOnMap(lat, lng) {
             navigateTo('mapa-interactivo');
             setTimeout(() => {
@@ -1002,13 +982,11 @@
             }, 300);
         }
 
-        // Mobile Menu Toggle
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         }
 
-        // Carga inicial respetando el hash de la URL si existe
         window.addEventListener('DOMContentLoaded', () => {
             renderCards();
             const initialHash = window.location.hash.replace('#', '');
